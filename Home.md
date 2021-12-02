@@ -22,8 +22,27 @@ To use it:
 
 ## How much will it cost!?
 
-If you're using AllRequests, you're getting a base64 certificate (if it was issued) plus a bunch of other things for each database entry.
+### Quick preamble on value of data
+If you're using AllRequests, you're getting a base64 certificate (if it was issued) plus a bunch of other things for each database entry. My thinking is that if you're integrating this table (/these tables) with Sentinel for threat hunting purposes, you want to be able to download a copy of the cert just in case there's something interesting we're not reporting on, but you can customize the parameters in LargeCollector to define exactly what you want.
+
+(Tip: I'd suggest copying one of the other entries which has something close to what you want, like ActiveCertsBasic, then renaming it and editing the fields you're interested in).
 
 If you're using IssuedCertsBasic, the certs which were actually issued successfully. If ActiveCertsBasic, the subset of issued certs which are still time-valid.
 
-Log Analytics has an ingestion cost ($AUD4.59 for mine at time of writing - Dec 2021 in Aus East) and a distinct retention cost (>31 days at time of writing). For most less-than-a-million-certs databases, that won't be cost-prohibitive. You can look at the "Usage and Estimated Costs" blade next to the Log Analytics workspace (if dedicated) to work out what your cost basis is *likely* to be. For ~270 certs, it claims mine is $AUD0.02/mo. So through extrapolation, for 2700, $0.20, for 27,000 $2.00, and for 270,000 $20.00. Very rough numbers there.
+### Badly-extrapolated numbers
+Log Analytics has an ingestion cost ($AUD4.59 for mine at time of writing - Dec 2021 in Aus East) and a distinct retention cost (>31 days at time of writing). 
+
+For most less-than-a-million-certs databases, that shouldn't be cost-prohibitive. 
+
+You can look at the "Usage and Estimated Costs" blade next to the Log Analytics workspace (or use the Log Analytics Ingestion workbook) to work out what your cost basis is *likely* to be. 
+
+For ~270 certs, it claims mine is $AUD0.02/mo. That might be overstating it, as I've a few test tables at the moment...
+
+But through extrapolation
+* for 2700, $0.20, 
+* for 27,000 $2.00, 
+* and for 270,000 $20.00. 
+
+(Very rough numbers there! If you can share stats, please do so in discussions).
+
+If you're not ready to try Log Analytics, use NOUPLOAD to produce just the CSV file, which should give you a feel for data size.
