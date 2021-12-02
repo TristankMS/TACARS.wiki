@@ -36,12 +36,12 @@ For most less-than-a-million-certs databases, that shouldn't be cost-prohibitive
 
 You can look at the "Usage and Estimated Costs" blade next to the Log Analytics workspace (or use the Log Analytics Ingestion workbook) to work out what your cost basis is *likely* to be. 
 
-For ~270 certs, it claims mine is $AUD0.02/mo. That might be overstating it, as I've a few test tables at the moment...
+For ~270 certs - which uses about 500KB on disk as a CSV and I've uploaded twice - it claims mine is $AUD0.02/mo. That might be overstating it, as I've a few test tables at the moment...
 
 But through extrapolation
 * for 2700, $0.20, 
 * for 27,000 $2.00, 
-* and for 270,000 $20.00. 
+* and for 270,000 $20.00. And keep in mind I'm _at least_ doubled up, so we could be halving this number.
 
 (Very rough numbers there! If you can share stats, please do so in discussions).
 
